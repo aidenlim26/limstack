@@ -1,6 +1,6 @@
 ---
 name: limstack
-description: "Explicitly requested parallel coding in the current Git repository. Coordinate worktrees, worker branches, executable correction rules and a reviewed local result. Only use when the user invokes $limstack."
+description: "An opt-in agent harness for Codex in the current Git repository. Coordinate worktrees, worker branches, executable correction rules and a reviewed local result. Only use when the user invokes $limstack."
 ---
 
 # limstack

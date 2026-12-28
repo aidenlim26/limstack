@@ -17,3 +17,19 @@ The Markdown index stores IDs and descriptions. Executable checks are trusted pr
 Use status to read each worker's absolute path, inputs, paths and published commit. For a new invocation, recover from the run ID and original task. Recheck dirty worktrees, unresolved merges, stale dependencies and pushed hashes. Keep the previous evidence until the run completes. If a conflict requires a change outside worker ownership, route the correction to the original owner. For an interrupted push compare the local, stored and remote revisions before retrying. Recombine after every change to a dependency. Leave the run blocked when a failure cannot be reproduced or needs judgement.
 
 Every worker should test its own branch and push only its assigned ref. The helper serialises publication and changes to shared run state while implementation proceeds concurrently. The boss consolidates reports and commits rule files in the candidate before combining again. Include the native tool names, test outputs, verifier findings, and approved revision in the final report. Record history-sensitive checks separately after the one-parent commit.
+
+## Run states
+
+```mermaid
+stateDiagram-v2
+    [*] --> Working : explicit run
+    Working --> Working : commit, test and push worker changes
+    Working --> Combined : combine current remote tips
+    Combined --> Working : input changed or new finding
+    Combined --> Verified : rules and combined suite pass
+    Verified --> Working : repair or refresh
+    Verified --> Blocked : stale tips, changed base or different approval
+    Blocked --> Working : reconcile and resume
+    Verified --> Finished : approved revision matches
+    Finished --> [*] : one local result commit
+```
