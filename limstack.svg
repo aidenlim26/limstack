@@ -1,0 +1,298 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2000" viewBox="0 0 1600 2000" role="img" aria-labelledby="title desc"><title id="title">limstack</title><desc id="desc">Eight diagrams of a parallel coding workflow and its rule checks.</desc><defs><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.15" fill="#c8d6db"/></pattern></defs><rect width="1600" height="2000" fill="#fcfcf8"/><rect width="1600" height="2000" fill="url(#dots)"/>
+<text x="62" y="115" font-family="Arial,sans-serif" font-size="102" font-weight="700" text-anchor="start" fill="#1f3040">limstack</text>
+<path d="M68 137 Q234 127 445 137" fill="none" stroke="#295dc0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M83 145 Q225 130 417 142" fill="none" stroke="#295dc0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="1530" y="72" font-family="Arial,sans-serif" font-size="39" font-weight="700" text-anchor="end" fill="#1f3040">Parallel coding in Codex</text>
+<text x="1530" y="120" font-family="Arial,sans-serif" font-size="26" font-weight="400" text-anchor="end" fill="#42596b">Each worker owns a branch. The boss signs off on one commit.</text>
+<path d="M800 209 L800 1896" fill="none" stroke="#b9c9cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 8"/>
+<path d="M57 187 h1486" fill="none" stroke="#aec2c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M57 618 h1486" fill="none" stroke="#aec2c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M57 1049 h1486" fill="none" stroke="#aec2c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M57 1480 h1486" fill="none" stroke="#aec2c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<g transform="translate(56,204)">
+<text x="18" y="35" font-family="Courier New,sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#295dc0">01</text>
+<text x="74" y="35" font-family="Arial,sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="#1f3040">Start on request</text>
+<path d="M18 50 Q342 53 702 49" fill="none" stroke="#bdcdd1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="18" y="390" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#42596b">Each run belongs to one task in the current repository.</text>
+<rect x="172.0" y="79" width="376" height="50" rx="11" fill="#e6efff" stroke="#295dc0" stroke-width="2.5"/>
+<text x="360" y="112" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#295dc0">Explicit $limstack command</text>
+<path d="M360 130 L360 155 L124 155 L124 179" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M124 179 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M124 179 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 130 L360 155 L360 155 L360 179" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 179 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 179 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 130 L360 155 L596 155 L596 179" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M596 179 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M596 179 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="20.5" y="182" width="207" height="50" rx="11" fill="#f6f8fb" stroke="#1f3040" stroke-width="2.5"/>
+<text x="124" y="215" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#1f3040">plan</text>
+<rect x="256.5" y="182" width="207" height="50" rx="11" fill="#e6efff" stroke="#295dc0" stroke-width="2.5"/>
+<text x="360" y="215" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#295dc0">run or resume</text>
+<rect x="492.5" y="182" width="207" height="50" rx="11" fill="#f6f8fb" stroke="#1f3040" stroke-width="2.5"/>
+<text x="596" y="215" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#1f3040">review</text>
+<path d="M124 234 L124 273" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M124 273 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M124 273 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 234 L360 273" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 273 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 273 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M596 234 L596 273" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M596 273 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M596 273 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="20.5" y="277" width="207" height="50" rx="11" fill="#f6f8fb" stroke="#1f3040" stroke-width="2.5"/>
+<text x="124" y="310" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#1f3040">Read the task</text>
+<rect x="256.5" y="277" width="207" height="50" rx="11" fill="#dcf7ef" stroke="#067760" stroke-width="2.5"/>
+<text x="360" y="310" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#067760">Start workers</text>
+<rect x="492.5" y="277" width="207" height="50" rx="11" fill="#f6f8fb" stroke="#1f3040" stroke-width="2.5"/>
+<text x="596" y="310" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#1f3040">Report risks</text>
+</g>
+<g transform="translate(812,204)">
+<text x="18" y="35" font-family="Courier New,sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#295dc0">02</text>
+<text x="74" y="35" font-family="Arial,sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="#1f3040">Who makes each decision</text>
+<path d="M18 50 Q342 53 702 49" fill="none" stroke="#bdcdd1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="18" y="390" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#42596b">The boss chooses the team as dependencies change.</text>
+<rect x="38.0" y="80" width="260" height="50" rx="11" fill="#e6efff" stroke="#295dc0" stroke-width="2.5"/>
+<text x="168" y="113" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#295dc0">Boss</text>
+<rect x="38.0" y="182" width="260" height="50" rx="11" fill="#fff2cb" stroke="#945616" stroke-width="2.5"/>
+<text x="168" y="215" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#945616">Implementation</text>
+<rect x="38.0" y="284" width="260" height="50" rx="11" fill="#f2eaff" stroke="#7440a2" stroke-width="2.5"/>
+<text x="168" y="317" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#7440a2">Verifier</text>
+<text x="336" y="102" font-family="Arial,sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#1f3040">GPT-6.3 Astra  /  xhigh or max</text>
+<text x="336" y="130" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#42596b">Plan, integrate and sign off</text>
+<text x="336" y="204" font-family="Arial,sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#1f3040">GPT-6.2 Sol  /  medium or high</text>
+<text x="336" y="232" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#42596b">Write and test owned changes</text>
+<text x="336" y="306" font-family="Arial,sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#1f3040">GPT-6.2 Sol  /  xhigh</text>
+<text x="336" y="334" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#42596b">Review the combined result</text>
+<path d="M168 132 L168 178" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M168 178 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M168 178 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M168 234 L168 280" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M168 280 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M168 280 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+</g>
+<g transform="translate(56,635)">
+<text x="18" y="35" font-family="Courier New,sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#295dc0">03</text>
+<text x="74" y="35" font-family="Arial,sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="#1f3040">Parallel work</text>
+<path d="M18 50 Q342 53 702 49" fill="none" stroke="#bdcdd1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="18" y="390" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#42596b">D can start while C is still working. E waits for C.</text>
+<rect x="182.5" y="75" width="355" height="50" rx="11" fill="#e6efff" stroke="#295dc0" stroke-width="2.5"/>
+<text x="360" y="108" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#295dc0">Boss defines file ownership</text>
+<path d="M360 126 L360 151 L124 151 L124 174" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M124 174 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M124 174 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 126 L360 151 L360 151 L360 174" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 174 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 174 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 126 L360 151 L596 151 L596 174" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M596 174 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M596 174 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="19.5" y="177" width="209" height="50" rx="11" fill="#fff2cb" stroke="#945616" stroke-width="2.5"/>
+<text x="124" y="210" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#945616"></text>
+<text x="124" y="199" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#945616">Implementation</text>
+<text x="124" y="221" font-family="Arial,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#945616">worker A</text>
+<rect x="255.5" y="177" width="209" height="50" rx="11" fill="#fff2cb" stroke="#945616" stroke-width="2.5"/>
+<text x="360" y="210" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#945616"></text>
+<text x="360" y="199" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#945616">Implementation</text>
+<text x="360" y="221" font-family="Arial,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#945616">worker B</text>
+<rect x="491.5" y="177" width="209" height="50" rx="11" fill="#fff2cb" stroke="#945616" stroke-width="2.5"/>
+<text x="596" y="210" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#945616"></text>
+<text x="596" y="199" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#945616">Implementation</text>
+<text x="596" y="221" font-family="Arial,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#945616">worker C</text>
+<path d="M124 229 L124 248 L198 280 L198 291" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M198 291 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M198 291 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M350 229 L350 248 L218 280 L218 291" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M218 291 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M218 291 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M370 229 L370 248 L502 280 L502 291" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M502 291 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M502 291 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M596 229 L596 248 L522 280 L522 291" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M522 291 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M522 291 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="67.0" y="296" width="262" height="50" rx="11" fill="#fff2cb" stroke="#945616" stroke-width="2.5"/>
+<text x="198" y="329" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#945616">D needs A + B</text>
+<rect x="391.0" y="296" width="262" height="50" rx="11" fill="#fff2cb" stroke="#945616" stroke-width="2.5"/>
+<text x="522" y="329" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#945616">E needs B + C</text>
+</g>
+<g transform="translate(812,635)">
+<text x="18" y="35" font-family="Courier New,sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#295dc0">04</text>
+<text x="74" y="35" font-family="Arial,sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="#1f3040">One branch per writer</text>
+<path d="M18 50 Q342 53 702 49" fill="none" stroke="#bdcdd1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="18" y="390" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#42596b">The boss creates one local result. The base stays put.</text>
+<rect x="27.5" y="76" width="193" height="50" rx="11" fill="#fff2cb" stroke="#945616" stroke-width="2.5"/>
+<text x="124" y="109" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#945616">Branch A</text>
+<rect x="263.5" y="76" width="193" height="50" rx="11" fill="#fff2cb" stroke="#945616" stroke-width="2.5"/>
+<text x="360" y="109" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#945616">Branch B</text>
+<rect x="499.5" y="76" width="193" height="50" rx="11" fill="#fff2cb" stroke="#945616" stroke-width="2.5"/>
+<text x="596" y="109" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#945616">Branch C</text>
+<path d="M124 127 L124 154 L360 154 L360 180" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 180 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 180 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 127 L360 154 L360 154 L360 180" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 180 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 180 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M596 127 L596 154 L360 154 L360 180" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 180 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 180 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="155.0" y="183" width="410" height="50" rx="11" fill="#e6efff" stroke="#295dc0" stroke-width="2.5"/>
+<text x="360" y="216" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#295dc0">Boss combines tested pushes</text>
+<path d="M360 235 L360 287" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 287 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 287 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="242.5" y="291" width="235" height="50" rx="11" fill="#dcf7ef" stroke="#067760" stroke-width="2.5"/>
+<text x="360" y="324" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#067760">Verified file tree</text>
+<rect x="48.0" y="291" width="130" height="50" rx="11" fill="#f6f8fb" stroke="#1f3040" stroke-width="2.5"/>
+<text x="113" y="324" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#1f3040">Base</text>
+<rect x="534.5" y="291" width="143" height="50" rx="11" fill="#dcf7ef" stroke="#067760" stroke-width="2.5"/>
+<text x="606" y="324" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#067760">Result</text>
+<path d="M480 316 L529 316" fill="none" stroke="#067760" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M529 316 l-8.823328586101214 -4.70625888171158" fill="none" stroke="#067760" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M529 316 l-8.823328586101214 4.70625888171158" fill="none" stroke="#067760" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M113 343 L113 355 L606 355 L606 344" fill="none" stroke="#295dc0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<path d="M606 344 l-4.706258881711581 8.823328586101214" fill="none" stroke="#295dc0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M606 344 l4.706258881711582 8.823328586101214" fill="none" stroke="#295dc0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="623" y="286" font-family="Arial,sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#295dc0">one parent</text>
+</g>
+<g transform="translate(56,1066)">
+<text x="18" y="35" font-family="Courier New,sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#295dc0">05</text>
+<text x="74" y="35" font-family="Arial,sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="#1f3040">From error to rule</text>
+<path d="M18 50 Q342 53 702 49" fill="none" stroke="#bdcdd1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="18" y="390" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#42596b">Every occurrence gets an ID, a reproduction and a fix.</text>
+<rect x="195.0" y="74" width="330" height="50" rx="11" fill="#ffebe4" stroke="#b4442d" stroke-width="2.5"/>
+<text x="360" y="107" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#b4442d">Record the first failure</text>
+<path d="M360 125 L360 149 L198 149 L198 172" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M198 172 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M198 172 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 125 L360 149 L522 149 L522 172" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M522 172 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M522 172 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="61.0" y="175" width="274" height="50" rx="11" fill="#e6efff" stroke="#295dc0" stroke-width="2.5"/>
+<text x="198" y="208" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#295dc0">New cause</text>
+<rect x="385.0" y="175" width="274" height="50" rx="11" fill="#f2eaff" stroke="#7440a2" stroke-width="2.5"/>
+<text x="522" y="208" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#7440a2">Recurring cause</text>
+<path d="M198 227 L198 273" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M198 273 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M198 273 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M522 227 L522 273" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M522 273 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M522 273 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="61.0" y="277" width="274" height="50" rx="11" fill="#e6efff" stroke="#295dc0" stroke-width="2.5"/>
+<text x="198" y="310" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#295dc0">ls-001.01</text>
+<rect x="385.0" y="277" width="274" height="50" rx="11" fill="#f2eaff" stroke="#7440a2" stroke-width="2.5"/>
+<text x="522" y="310" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#7440a2">ls-001.02</text>
+<text x="198" y="353" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#42596b">Create a checker</text>
+<text x="522" y="353" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#42596b">Add a proof case</text>
+</g>
+<g transform="translate(812,1066)">
+<text x="18" y="35" font-family="Courier New,sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#295dc0">06</text>
+<text x="74" y="35" font-family="Arial,sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="#1f3040">Prove the checker works</text>
+<path d="M18 50 Q342 53 702 49" fill="none" stroke="#bdcdd1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="18" y="390" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#42596b">A crash or an unexpected result keeps the rule pending.</text>
+<rect x="193.5" y="75" width="333" height="50" rx="11" fill="#f2eaff" stroke="#7440a2" stroke-width="2.5"/>
+<text x="360" y="108" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#7440a2">Run the same checker</text>
+<path d="M360 126 L360 151 L124 151 L124 175" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M124 175 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M124 175 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 126 L360 151 L360 151 L360 175" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 175 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 175 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 126 L360 151 L596 151 L596 175" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M596 175 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M596 175 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="20.0" y="178" width="208" height="50" rx="11" fill="#f6f8fb" stroke="#1f3040" stroke-width="2.5"/>
+<text x="124" y="211" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#1f3040">Original bug</text>
+<rect x="256.0" y="178" width="208" height="50" rx="11" fill="#f6f8fb" stroke="#1f3040" stroke-width="2.5"/>
+<text x="360" y="211" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#1f3040">Corrected input</text>
+<rect x="492.0" y="178" width="208" height="50" rx="11" fill="#f6f8fb" stroke="#1f3040" stroke-width="2.5"/>
+<text x="596" y="211" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#1f3040">Similar valid case</text>
+<path d="M124 230 L124 275" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M124 275 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M124 275 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 230 L360 275" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 275 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 275 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M596 230 L596 275" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M596 275 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M596 275 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="20.0" y="279" width="208" height="50" rx="11" fill="#ffebe4" stroke="#b4442d" stroke-width="2.5"/>
+<text x="124" y="312" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#b4442d">Reject</text>
+<rect x="256.0" y="279" width="208" height="50" rx="11" fill="#dcf7ef" stroke="#067760" stroke-width="2.5"/>
+<text x="360" y="312" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#067760">Accept</text>
+<rect x="492.0" y="279" width="208" height="50" rx="11" fill="#dcf7ef" stroke="#067760" stroke-width="2.5"/>
+<text x="596" y="312" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#067760">Accept</text>
+</g>
+<g transform="translate(56,1497)">
+<text x="18" y="35" font-family="Courier New,sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#295dc0">07</text>
+<text x="74" y="35" font-family="Arial,sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="#1f3040">Before the final commit</text>
+<path d="M18 50 Q342 53 702 49" fill="none" stroke="#bdcdd1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="18" y="390" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#42596b">The verifier reviews the exact revision the boss accepts.</text>
+<rect x="24.5" y="77" width="199" height="50" rx="11" fill="#f2eaff" stroke="#7440a2" stroke-width="2.5"/>
+<text x="124" y="110" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#7440a2">All rules</text>
+<rect x="260.5" y="77" width="199" height="50" rx="11" fill="#f2eaff" stroke="#7440a2" stroke-width="2.5"/>
+<text x="360" y="110" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#7440a2">Build + tests</text>
+<rect x="496.5" y="77" width="199" height="50" rx="11" fill="#f2eaff" stroke="#7440a2" stroke-width="2.5"/>
+<text x="596" y="110" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#7440a2">Fresh review</text>
+<path d="M124 128 L124 153 L360 153 L360 177" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 177 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 177 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 128 L360 153 L360 153 L360 177" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 177 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 177 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M596 128 L596 153 L360 153 L360 177" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 177 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 177 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="202.0" y="180" width="316" height="50" rx="11" fill="#e6efff" stroke="#295dc0" stroke-width="2.5"/>
+<text x="360" y="213" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#295dc0">All evidence current?</text>
+<path d="M360 231 L360 257 L198 257 L198 282" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M198 282 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M198 282 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 231 L360 257 L522 257 L522 282" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M522 282 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M522 282 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="71.0" y="285" width="254" height="50" rx="11" fill="#dcf7ef" stroke="#067760" stroke-width="2.5"/>
+<text x="198" y="318" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#067760">Yes  /  commit</text>
+<rect x="395.0" y="285" width="254" height="50" rx="11" fill="#ffebe4" stroke="#b4442d" stroke-width="2.5"/>
+<text x="522" y="318" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#b4442d">No  /  block</text>
+</g>
+<g transform="translate(812,1497)">
+<text x="18" y="35" font-family="Courier New,sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#295dc0">08</text>
+<text x="74" y="35" font-family="Arial,sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="#1f3040">When a branch changes</text>
+<path d="M18 50 Q342 53 702 49" fill="none" stroke="#bdcdd1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="18" y="390" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#42596b">Keep independent work and repeat the combined checks.</text>
+<rect x="28.0" y="75" width="192" height="50" rx="11" fill="#ffebe4" stroke="#b4442d" stroke-width="2.5"/>
+<text x="124" y="108" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#b4442d">B1 revised</text>
+<rect x="264.0" y="75" width="192" height="50" rx="11" fill="#f2eaff" stroke="#7440a2" stroke-width="2.5"/>
+<text x="360" y="108" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#7440a2">B2 tested</text>
+<path d="M223.0 100 L259.0 100" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M259.0 100 l-8.823328586101214 -4.70625888171158" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M259.0 100 l-8.823328586101214 4.70625888171158" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="500.0" y="75" width="192" height="50" rx="11" fill="#fff2cb" stroke="#945616" stroke-width="2.5"/>
+<text x="596" y="108" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#945616">B2 pushed</text>
+<path d="M459.0 100 L495.0 100" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M495.0 100 l-8.823328586101214 -4.70625888171158" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M495.0 100 l-8.823328586101214 4.70625888171158" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M596 126 L596 152 L198 152 L198 176" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M198 176 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M198 176 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M596 126 L596 152 L522 152 L522 176" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M522 176 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M522 176 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="66.0" y="179" width="264" height="50" rx="11" fill="#f6f8fb" stroke="#1f3040" stroke-width="2.5"/>
+<text x="198" y="212" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#1f3040">Keep A and C</text>
+<rect x="390.0" y="179" width="264" height="50" rx="11" fill="#fff2cb" stroke="#945616" stroke-width="2.5"/>
+<text x="522" y="212" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#945616">Recheck D and E</text>
+<path d="M198 230 L198 258 L360 258 L360 284" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 284 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 284 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M522 230 L522 258 L360 258 L360 284" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 284 l4.706258881711582 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M360 284 l-4.706258881711581 -8.823328586101214" fill="none" stroke="#1f3040" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="208.0" y="287" width="304" height="50" rx="11" fill="#f2eaff" stroke="#7440a2" stroke-width="2.5"/>
+<text x="360" y="320" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#7440a2">Rebuild and verify</text>
+</g>
+<path d="M57 1930 h1486" fill="none" stroke="#aec2c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="69" y="1972" font-family="Courier New,sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#295dc0">$limstack</text>
+<text x="1533" y="1972" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="end" fill="#42596b">A dashed line shows the parent of the result commit.</text>
+</svg>

@@ -1,0 +1,7 @@
+interface:
+  display_name: "limstack"
+  short_description: "Coordinate parallel branches and verify one result"
+  default_prompt: "Use $limstack plan to map the work, dependencies and checks for my task."
+
+policy:
+  allow_implicit_invocation: false
