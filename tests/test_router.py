@@ -23,6 +23,7 @@ class Routing(unittest.TestCase):
             [sys.executable, str(SCRIPT), "route", *args],
             env={
                 **os.environ,
+                "LIMSTACK_MONITOR": "off",
                 "HOME": str(self.home),
                 "LIMSTACK_PSTACK_ROOT": "",
                 **settings,

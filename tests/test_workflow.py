@@ -25,6 +25,10 @@ def commit(root, file, data):
 
 class Workflow(unittest.TestCase):
     def setUp(self):
+        from unittest.mock import patch
+        env = patch.dict("os.environ", LIMSTACK_MONITOR="off")
+        env.start()
+        self.addCleanup(env.stop)
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.repo = Path(temp.name) / "repo"

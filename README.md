@@ -26,6 +26,12 @@ Start with a read-only plan. A write run requires a clean checkout and permissio
 
 The lead assigns independent tasks to workers. Each worker tests and pushes a separate branch. A fresh verifier checks the combined revision. The lead records each defect in [the rulebook](.limstack/LINT_RULES.md) and adds an executable check. Once the checks and review pass, the lead creates one local commit on `limstack/<run>/result`.
 
+## Monitor workers
+
+Invoke `$limstack` to open a separate local dashboard. Use `$limstack monitor` to reopen it or `$limstack monitor <run-id>` to select a run. From the project root you can also run `python3 ~/.agents/skills/limstack/scripts/limstack.py monitor`.
+
+Follow the lead, implementation workers and verifier in the run graph. Select an assignment to see its goal, latest update, files, dependencies and published commit. The monitor checks local records every three seconds. **Active** means a recent event in an open Codex turn. After 90 seconds without evidence the status becomes **Unknown**. A finished turn can still have a failed check. [Launch options, status transitions and privacy](limstack/references/monitor.md)
+
 ## Optional pstack guides
 
 limstack can select a guide from [Lauren Tan’s pstack](https://github.com/cursor/plugins/tree/main/pstack) for each role and task. Set `LIMSTACK_PSTACK_ROOT` to a trusted pstack folder containing `skills/`. If a guide is missing, the built-in workflow continues.
