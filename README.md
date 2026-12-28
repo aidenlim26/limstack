@@ -1,5 +1,7 @@
 # limstack
 
+[![limstack agent harness showing task routing, isolated workers, independent verification and the correction loop](limstack.svg)](limstack.svg)
+
 An opt-in agent harness for Codex. Give each worker an isolated Git worktree, turn failures into executable rules and review one verified commit.
 
 ## Install
