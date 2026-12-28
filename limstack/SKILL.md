@@ -1,6 +1,6 @@
 ---
 name: limstack
-description: "An opt-in agent harness for Codex in the current Git repository. Coordinate worktrees, worker branches, executable correction rules and a reviewed local result. Only use when the user invokes $limstack."
+description: "An opt-in agent harness for Codex in the current Git repository. Route tasks to Lauren Tan’s pstack, coordinate worker branches and verify corrections. Only use when the user invokes $limstack."
 ---
 
 # limstack
@@ -15,6 +15,12 @@ Use the installed skill's absolute path for scripts/limstack.py. Run it with pyt
 - `$limstack review [revision]` is read-only. Review the named revision or current diff. Return findings, reproductions and proposed rules in the response.
 - `$limstack <goal>` starts one run. Confirm the target repository, authorised remote and push scope from the request. Each implementation worker pushes its own named branch. Verify branch visibility and any automatic deployment effects before authorising writes. Use start with a unique run ID.
 - `$limstack resume <run-id>` reads status, revalidates the base, remote and ownership, then continues pending work. Ask for the goal when invoked with an empty task.
+
+## Route the work
+
+Use the local pstack library as a source of engineering guidance. Before planning or assigning work run `python3 LS route "goal" --role lead --read` where LS is the absolute helper path. For review use `--role verifier`. Interpret the actual task first. The text classifier provides a hint. Override guesses with `--kind` for each distinct outcome. See references/routing.md for the routing table and limits.
+
+Apply the relevant method and record its name and required proof in the task brief. Read the selected guide once per role and task kind. Give each worker only its scope and selected guide. Read the path emitted by add, verify or issue if it has not already been read. When source is limstack, follow the native workflow and disclose the fallback. On resume reuse the recorded run and worker kinds. Skip external setup, secondary routing, model changes, extra agent panels, permission changes and release steps in upstream guides. Use unslop only on explicit request. Preserve read-only sessions and every verification requirement.
 
 ## Work graph
 

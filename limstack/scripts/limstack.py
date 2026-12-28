@@ -11,6 +11,8 @@ import subprocess
 import sys
 import tempfile
 
+from routing import ROLES, TASKS, classify, resolve
+
 
 def require(ok, message):
     if not ok:
@@ -200,6 +202,13 @@ def ownership(path, base, scopes, inputs):
 def parser():
     cli = argparse.ArgumentParser(description=__doc__)
     actions = cli.add_subparsers(dest="action", required=True)
+    route = actions.add_parser("route", help="Preview a task-specific pstack guide")
+    route.add_argument("goal")
+    route.add_argument("--kind", choices=TASKS)
+    route.add_argument("--role", choices=ROLES, default="lead")
+    route.add_argument(
+        "--read", action="store_true", help="Include the selected guide as text"
+    )
     for (
         action
     ) in (
@@ -207,6 +216,8 @@ def parser():
     ):
         p = actions.add_parser(action)
         p.add_argument("run")
+        if action in ("start", "add"):
+            p.add_argument("--kind", choices=TASKS)
         if action == "start":
             p.add_argument("goal")
             p.add_argument("--remote", default="origin")
@@ -230,6 +241,14 @@ def parser():
 
 def main():
     args = parser().parse_args()
+    if args.action == "route":
+        print(
+            json.dumps(
+                resolve(args.kind or classify(args.goal), args.role, args.read),
+                ensure_ascii=False,
+            )
+        )
+        return
     require(
         Path(git("rev-parse", "--show-toplevel")).resolve() == Path.cwd(),
         "Run at the repository root",
@@ -264,6 +283,7 @@ def main():
             == "false",
             "Mirror remote",
         )
+        kind = args.kind or classify(args.goal)
         prior = registry(Path.cwd())
         require(
             all(row[1] == "active" for row in prior.values()),
@@ -278,6 +298,7 @@ def main():
                     base=base,
                     ref=ref,
                     goal=args.goal,
+                    kind=kind,
                     remote=args.remote,
                     destination=destination,
                     workers={},
@@ -287,6 +308,7 @@ def main():
                 )
             ),
         )
+        print(json.dumps(resolve(kind, "lead")))
         print(base, candidate)
         return
     require(
@@ -295,6 +317,7 @@ def main():
     with (root / "lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         state = json.loads(manifest.read_text())
+        kind = state.get("kind", "feature")
         workers = state["workers"]
         remote = state["remote"]
         base = state["base"]
@@ -400,6 +423,7 @@ def main():
                     path=str(path),
                     paths=paths,
                     needs=args.needs,
+                    kind=args.kind or kind,
                     inputs={},
                     start=base,
                 )
@@ -418,6 +442,7 @@ def main():
                 if not item["inputs"] and "tip" not in item and action == "add":
                     item["start"] = revision(path)
                 item["inputs"] = inputs
+                print(json.dumps(resolve(item.get("kind", kind), "worker")))
                 print(path, item["branch"], revision(path))
             else:
                 require(inputs == item["inputs"], "Refresh changed dependencies")
@@ -486,6 +511,7 @@ def main():
                     guarded(candidate, "fixtures/" + ident + "/" + case).mkdir(
                         parents=True, exist_ok=True
                     )
+                print(json.dumps(resolve(kind, "correction")))
                 print(ident, issue)
             else:
                 require(args.entry in rows, "Unregistered entry")
@@ -526,6 +552,7 @@ def main():
                     require(pins() == current, "Worker changed while checking")
                     state["approved_rules"] = registry(candidate)
                     state.update(phase="verified", verified=checked, checks=args.check)
+                    print(json.dumps(resolve(kind, "verifier")))
                     print("Review", checked)
                 else:
                     require(

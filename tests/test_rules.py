@@ -16,6 +16,15 @@ class Repository(unittest.TestCase):
         limstack.audit(ROOT, {})
         self.assertGreaterEqual(len(limstack.registry(ROOT)), 2)
 
+    def test_instagram_asset(self):
+        poster = "limstack-instagram.png"
+        self.assertIn(poster, (ROOT / "README.md").read_text())
+        self.assertIn(f'src="{poster}"', (ROOT / "index.html").read_text())
+        data = (ROOT / poster).read_bytes()
+        self.assertEqual(data[:8], bytes.fromhex("89504e470d0a1a0a"))
+        self.assertEqual(int.from_bytes(data[16:20], "big"), 1080)
+        self.assertEqual(int.from_bytes(data[20:24], "big"), 1350)
+
     def test_static_harness(self):
         board = ElementTree.parse(ROOT / "limstack.svg").getroot()
         ns = {"s": "http://www.w3.org/2000/svg"}

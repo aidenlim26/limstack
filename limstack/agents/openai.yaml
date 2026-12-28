@@ -1,6 +1,6 @@
 interface:
   display_name: "limstack"
-  short_description: "Agent harness for delegation, checks and review"
+  short_description: "Agent harness with pstack routing and verified branches"
   default_prompt: "Use $limstack plan to map the work, dependencies and checks for my task."
 
 policy:

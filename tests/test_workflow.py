@@ -37,10 +37,17 @@ class Workflow(unittest.TestCase):
         git(self.repo, "init", "--bare", str(self.remote))
         git(self.repo, "remote", "add", "origin", str(self.remote))
         self.base = commit(self.repo, "readme", "base")
-        self.cmd("start", "workspace")
+        start = self.cmd("start", "workspace", "--kind", "feature")
+        self.assertEqual(json.loads(start.splitlines()[0])["guide"], "feature")
         self.runroot = self.repo / ".git/limstack/demo"
         self.candidate = self.runroot / "candidate"
-        self.cmd("add", "a", "a.py")
+        added = self.cmd("add", "a", "a.py", "--kind", "docs")
+        self.assertEqual(
+            json.loads(added.splitlines()[0])["guide"], "technical-writing"
+        )
+        state = json.loads(self.cmd("status"))
+        self.assertEqual(state["kind"], "feature")
+        self.assertEqual(state["workers"]["a"]["kind"], "docs")
         self.a = self.runroot / "work-a"
         self.check = ["--check", "git diff --check HEAD^ HEAD"]
 
@@ -74,7 +81,9 @@ class Workflow(unittest.TestCase):
         commit(d, "d.py", "d")
         self.cmd("publish", "d", *self.check)
         self.cmd("combine")
-        first = self.cmd("verify", *self.check).split()[-1]
+        verified = self.cmd("verify", *self.check)
+        self.assertIn('"guide": "blast-radius"', verified)
+        first = verified.split()[-1]
         commit(self.a, "a.py", "revision two")
         self.cmd("finish", "--approved", first, blocked=True)
         self.cmd("publish", "a", *self.check)
@@ -100,7 +109,8 @@ class Workflow(unittest.TestCase):
         self.cmd("publish", "a", *self.check)
         self.cmd("combine")
         folder = self.candidate / ".limstack"
-        self.cmd("issue", "ls-001", "unresolved marker", "remove it")
+        correction = self.cmd("issue", "ls-001", "unresolved marker", "remove it")
+        self.assertIn('"guide": "correct"', correction)
         commit(self.candidate, "extra", "evidence")
         self.cmd("verify", *self.check, blocked=True)
         checker = folder / "checks/ls-001.py"
