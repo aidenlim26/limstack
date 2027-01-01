@@ -17,17 +17,10 @@ class Architecture(unittest.TestCase):
     def test_supported_imports_and_process_calls(self):
         sources = {
             "limstack.py": (
-                "from assurance import Assurance\n"
+                "from assurance import Gate\n"
                 "from routing import classify\n"
-                "def launch_monitor():\n"
-                "    from monitor import launch\n"
                 "from subprocess import run as execute\n"
                 "execute(['git', 'status'], shell=False)\n"
-            ),
-            "monitor.py": (
-                "from observe import Sessions\n"
-                "import subprocess as child\n"
-                "child.Popen(['python', '--version'])\n"
             ),
             "assurance.py": (
                 "from pathlib import Path\n"
@@ -42,9 +35,8 @@ class Architecture(unittest.TestCase):
     def test_forbidden_imports(self):
         cases = (
             ("limstack.py", "import requests", "Disallowed import requests"),
-            ("monitor.py", "from limstack import git", "Disallowed import limstack.git"),
-            ("routing.py", "import monitor as ui", "Disallowed import monitor"),
-            ("observe.py", "import routing", "Disallowed import routing"),
+            ("routing.py", "from limstack import git", "Disallowed import limstack.git"),
+            ("limstack.py", "import monitor", "Disallowed import monitor"),
             ("assurance.py", "from routing import resolve", "Disallowed import routing.resolve"),
             ("assurance.py", "from .limstack import git", "Use absolute imports"),
             ("assurance.py", "from subprocess import run as execute", "Process module subprocess"),

@@ -209,13 +209,6 @@ def ownership(path, base, scopes, inputs):
 def parser():
     cli = argparse.ArgumentParser(description=__doc__)
     actions = cli.add_subparsers(dest="action", required=True)
-    watch = actions.add_parser("monitor", help="Open the local worker dashboard")
-    watch.add_argument("run", nargs="?", type=name)
-    watch.add_argument("--owner", nargs=2, metavar=("TASK", "THREAD"))
-    watch.add_argument("--task", nargs=2, metavar=("KEY", "SUMMARY"), help="Record a short public-safe task description")
-    watch.add_argument("--update", nargs=2, metavar=("KEY", "PROGRESS"), help="Record a short public-safe work update")
-    watch.add_argument("--resume", action="store_true")
-    watch.add_argument("--auto", action="store_true", help="Reuse a recent automatic launch")
     route = actions.add_parser("route", help="Preview a task-specific pstack guide")
     route.add_argument("goal")
     route.add_argument("--kind", choices=TASKS)
@@ -271,32 +264,9 @@ def parser():
     return cli
 
 
-def observe(run, action):
-    try:
-        from monitor import launch
-        launch(run, action)
-    except (OSError, RuntimeError, subprocess.SubprocessError, ImportError) as error:
-        print("limstack monitor:", error, file=sys.stderr)
-
-
 def main():
     args = parser().parse_args()
-    if args.action == "monitor":
-        from monitor import launch
-        if (args.owner or args.task or args.update) and not args.run:
-            raise ValueError("Owner registration needs a run ID")
-        launch(
-            args.run,
-            "resume" if args.resume else "monitor",
-            args.owner,
-            force=not args.auto,
-            task=args.task,
-            progress=args.update,
-        )
-        return
     if args.action == "route":
-        if args.role in ("lead", "verifier"):
-            observe(None, "route")
         print(
             json.dumps(
                 resolve(args.kind or classify(args.goal), args.role, args.read),
@@ -367,7 +337,6 @@ def main():
                 )
             ),
         )
-        observe(run, "start")
         print(json.dumps(resolve(kind, "lead")))
         print(base, candidate)
         return

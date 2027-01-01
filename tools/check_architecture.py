@@ -7,11 +7,8 @@ import tokenize
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "limstack/scripts"
-LOCAL_IMPORTS = {
-    "limstack.py": {"assurance", "monitor", "routing"},
-    "monitor.py": {"observe"},
-}
-PROCESS_OWNERS = {"limstack.py", "monitor.py"}
+LOCAL_IMPORTS = {"limstack.py": {"assurance", "routing"}}
+PROCESS_OWNERS = {"limstack.py"}
 PROCESS_MODULES = {"_posixsubprocess", "_winapi", "multiprocessing", "pty", "subprocess"}
 SHELL_HELPERS = {"subprocess.getoutput", "subprocess.getstatusoutput"}
 SUBPROCESS_CALLS = {

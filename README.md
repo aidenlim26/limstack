@@ -32,11 +32,9 @@ The lead assigns independent tasks to workers. Each worker tests and pushes a se
 
 The lead picks checks from the target project before assigning work. Use `--fast KIND COMMAND` at start for checks that run before each worker push and again on the combined candidate. Use `--gate KIND COMMAND` for candidate-only checks such as an end-to-end suite. A retry runs the same pinned checks. Inspect `status` for the revision and individual command outcomes. [Choosing checks, replaying failures and reviewing evidence](limstack/references/assurance.md)
 
-## Monitor workers
+## Follow a run
 
-Invoke `$limstack` to open a separate local dashboard. Use `$limstack monitor` to reopen it or `$limstack monitor <run-id>` to select a run. From the project root you can also run `python3 ~/.agents/skills/limstack/scripts/limstack.py monitor`.
-
-Follow the lead, implementation workers and verifier in the run graph. Select an assignment to see its goal, latest update, files, dependencies and published commit. The monitor checks local records every three seconds. **Active** means a recent event in an open Codex turn. After 90 seconds without evidence the status becomes **Unknown**. A finished turn can still have a failed check. [Launch options, status transitions and privacy](limstack/references/monitor.md)
+Use T3 Code’s delegated threads for live worker progress. From the original repository root, run `python3 ~/.agents/skills/limstack/scripts/limstack.py status <run-id>` to inspect saved branches, dependencies and check results.
 
 ## Optional pstack guides
 

@@ -23,7 +23,6 @@ class Routing(unittest.TestCase):
             [sys.executable, str(SCRIPT), "route", *args],
             env={
                 **os.environ,
-                "LIMSTACK_MONITOR": "off",
                 "HOME": str(self.home),
                 "LIMSTACK_PSTACK_ROOT": "",
                 **settings,
@@ -34,6 +33,16 @@ class Routing(unittest.TestCase):
             check=True,
         )
         return json.loads(result.stdout)
+
+    def test_cli_is_headless(self):
+        help_text = subprocess.check_output(
+            [sys.executable, str(SCRIPT), "--help"], text=True, cwd=self.home
+        )
+        self.assertIn("status", help_text)
+        self.assertNotIn("monitor", help_text)
+        for role in ("lead", "verifier"):
+            self.route("Review the changes", "--role", role, CODEX_HOME=str(self.home))
+        self.assertEqual(list(self.home.iterdir()), [])
 
     def test_specialist_context(self):
         for goal, kind, worker in [
