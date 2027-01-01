@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Install verification tools
+        run: python -m pip install ruff==0.17.8 mypy==2.5.0
+      - name: Lint
+        run: python -m ruff check --select E9,F limstack tests tools .limstack/checks
+      - name: Check verification policy
+        run: |
+          python -m mypy --strict limstack/scripts/assurance.py
+          python -m ruff format --check limstack/scripts/assurance.py tests/test_assurance.py tests/test_mutations.py
+      - name: Check architecture
+        run: python tools/check_architecture.py
+      - name: Run tests
+        run: python -m unittest discover -s tests -v

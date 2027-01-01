@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 
+from assurance import Kind, Receipt, select
 from routing import ROLES, TASKS, classify, resolve
 
 
@@ -140,12 +141,18 @@ def audit(path, prior):
     require(not failures, "Rule audit blocked by " + ", ".join(failures))
 
 
-def suite(path, checks, prior):
+def suite(path, gates, prior, record):
     clean(path)
     head = revision(path)
     audit(path, prior)
-    for check in checks:
-        subprocess.run(shlex.split(check), cwd=path, check=True)
+    for gate in gates:
+        record(gate, "running")
+        try:
+            subprocess.run(gate.argv, cwd=path, check=True)
+        except (OSError, subprocess.SubprocessError):
+            record(gate, "failed")
+            raise
+        record(gate, "passed")
     clean(path)
     require(revision(path) == head, "Revision changed during verification")
     return head
@@ -228,13 +235,31 @@ def parser():
         if action == "start":
             p.add_argument("goal")
             p.add_argument("--remote", default="origin")
+            for flag, stage in (
+                ("--fast", "workers and candidate"),
+                ("--gate", "candidate only"),
+            ):
+                p.add_argument(
+                    flag,
+                    nargs=2,
+                    action="append",
+                    default=[],
+                    metavar=("KIND", "COMMAND"),
+                    help=f"Pin a check for {stage}. Kinds: "
+                    + ", ".join(k.value for k in Kind if k != Kind.EXTRA),
+                )
         if action in ("add", "refresh", "publish"):
             p.add_argument("worker")
         if action == "add":
             p.add_argument("paths", nargs="+")
             p.add_argument("--needs", nargs="+", default=[])
         if action in ("publish", "verify"):
-            p.add_argument("--check", action="append", required=True)
+            p.add_argument(
+                "--check",
+                action="append",
+                default=[],
+                help="Add a check to the pinned plan",
+            )
         if action == "issue":
             p.add_argument("family")
             p.add_argument("problem")
@@ -291,6 +316,8 @@ def main():
     candidate = root / "candidate"
     action = args.action
     if action == "start":
+        if args.fast or args.gate:
+            select(args.fast, args.gate, [], "candidate")
         clean(Path.cwd())
         require(not root.exists(), "Run exists. Use status.")
         name(args.remote)
@@ -331,6 +358,8 @@ def main():
                     kind=kind,
                     remote=args.remote,
                     destination=destination,
+                    fast=args.fast,
+                    gates=args.gate,
                     workers={},
                     baseline=prior,
                     issues=[],
@@ -385,19 +414,51 @@ def main():
 
         def invalidate():
             state["phase"] = "working"
-            state.pop("verified", None)
+            for field in ("verified", "checks", "approved_rules", "evidence", "extra"):
+                state.pop(field, None)
             persist()
+
+        def plan(stage, extra):
+            return select(state.get("fast", []), state.get("gates", []), extra, stage)
+
+        def run_suite(path, target, stage):
+            gates = plan(stage, args.check)
+            evidence = {"revision": revision(path), "results": []}
+            target["evidence"] = evidence
+            target.pop("checks", None)
+            target.pop("extra", None)
+            persist()
+
+            def record(gate, outcome):
+                results = evidence["results"]
+                if outcome == "running":
+                    results.append(
+                        {"kind": gate.kind.value, "command": shlex.join(gate.argv)}
+                    )
+                results[-1]["outcome"] = outcome
+                persist()
+
+            tested = suite(path, gates, state["baseline"], record)
+            require(tested == evidence["revision"], "Revision changed before checks")
+            target["checks"] = [shlex.join(g.argv) for g in gates]
+            target["extra"] = args.check
+            return tested
 
         def ready(key, seen):
             if key in seen:
                 return workers[key]["tip"]
             item = workers[key]
             tip = item.get("tip")
+            local = revision(item["path"])
             require(
-                tip
-                and revision(item["path"]) == tip == remote_id(remote, item["branch"]),
+                tip and local == tip == remote_id(remote, item["branch"]),
                 "Stale worker " + key,
             )
+            require(item.get("checks"), "Repeat failed checks for " + key)
+            if "evidence" in item or "fast" in state:
+                Receipt.read(item.get("evidence")).approve(
+                    local, tip, plan("worker", item.get("extra", []))
+                )
             clean(item["path"])
             require(
                 git("branch", "--show-current", cwd=item["path"]) == item["branch"],
@@ -486,7 +547,7 @@ def main():
                     revision(path) != item["start"],
                     "Commit the worker changes before publishing",
                 )
-                tested = suite(path, args.check, state["baseline"])
+                tested = run_suite(path, item, "worker")
                 dest = "refs/heads/" + item["branch"]
                 old = remote_id(remote, item["branch"])
                 require(old in (item.get("tip"), tested), "Remote moved independently")
@@ -505,7 +566,7 @@ def main():
                     remote_id(remote, item["branch"]) == tested == revision(path),
                     "Push mismatch",
                 )
-                item.update(tip=tested, checks=args.check)
+                item.update(tip=tested)
                 print(item["branch"], tested)
         elif action in ("issue", "activate"):
             invalidate()
@@ -579,18 +640,25 @@ def main():
                 )
                 if action == "verify":
                     invalidate()
-                    checked = suite(candidate, args.check, state["baseline"])
+                    checked = run_suite(candidate, state, "candidate")
                     require(pins() == current, "Worker changed while checking")
                     state["approved_rules"] = registry(candidate)
-                    state.update(phase="verified", verified=checked, checks=args.check)
+                    state.update(phase="verified", verified=checked)
                     print(json.dumps(resolve(kind, "verifier")))
                     print("Review", checked)
                 else:
+                    receipt = Receipt.read(state.get("evidence"))
                     require(
-                        state.get("verified") == args.approved == revision(candidate),
-                        "Review the verified candidate",
+                        state["phase"] == "verified"
+                        and state.get("verified") == receipt.revision,
+                        "Verify the candidate before approval",
                     )
-                    tree = revision(candidate, "HEAD^{tree}")
+                    receipt.approve(
+                        revision(candidate),
+                        args.approved,
+                        plan("candidate", state.get("extra", [])),
+                    )
+                    tree = revision(candidate, receipt.revision + "^{tree}")
                     branch = "refs/heads/" + prefix + "result"
                     require(
                         registry(candidate) == state["approved_rules"],

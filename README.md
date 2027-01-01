@@ -28,6 +28,10 @@ Start with a read-only plan. A write run requires a clean checkout and permissio
 
 The lead assigns independent tasks to workers. Each worker tests and pushes a separate branch. A fresh verifier checks the combined revision. The lead records each defect in [the rulebook](.limstack/LINT_RULES.md) and adds an executable check. Once the checks and review pass, the lead creates one local commit on `limstack/<run>/result`.
 
+## Pin verification checks
+
+The lead picks checks from the target project before assigning work. Use `--fast KIND COMMAND` at start for checks that run before each worker push and again on the combined candidate. Use `--gate KIND COMMAND` for candidate-only checks such as an end-to-end suite. A retry runs the same pinned checks. Inspect `status` for the revision and individual command outcomes. [Choosing checks, replaying failures and reviewing evidence](limstack/references/assurance.md)
+
 ## Monitor workers
 
 Invoke `$limstack` to open a separate local dashboard. Use `$limstack monitor` to reopen it or `$limstack monitor <run-id>` to select a run. From the project root you can also run `python3 ~/.agents/skills/limstack/scripts/limstack.py monitor`.
@@ -42,6 +46,9 @@ limstack can select a guide from [Lauren Tan’s pstack](https://github.com/curs
 
 ## Tests
 
+The suite uses disposable local Git remotes. It exercises failed retries, checks the approval decision against a finite model and verifies that the model catches deliberately broken guards. CI also runs Ruff 0.17.8 and mypy 2.5.0. The installed skill requires neither package.
+
 ```sh
+python3 tools/check_architecture.py
 python3 -m unittest discover -s tests -v
 ```
